@@ -5,10 +5,10 @@ const filters = [...document.querySelectorAll('.filters button')];
 function openVideo(video) {
   document.querySelector('#player-title').textContent=video.title;
   const frame=document.createElement('iframe');
-  frame.src='https://drive.google.com/file/d/'+video.id+'/preview';
+  frame.src='https://drive.google.com/file/d/'+video.id+'/preview?autoplay=1';
   frame.title=video.title;
   frame.loading='eager';
-  frame.allow='fullscreen';
+  frame.allow='autoplay; fullscreen';
   frame.allowFullscreen=true;
   frame.referrerPolicy='strict-origin-when-cross-origin';
   player.replaceChildren(frame);
@@ -17,7 +17,7 @@ function openVideo(video) {
 function videoCard(video, index) {
   const card = document.createElement('button');
   card.className = 'card';
-  card.innerHTML = '<span class="frame"><img loading="lazy" alt=""><span class="play" aria-hidden="true">▶</span></span><strong></strong>';
+  card.innerHTML = '<span class="frame"><img loading="lazy" alt=""></span><strong></strong>';
   const image = card.querySelector('img');
   image.onerror = () => image.remove();
   image.src = (video.name==='Sequence 01.mp4' && video.folder==='Libera' ? 'thumbs/libera-collection-branded.svg' : 'thumbs/'+video.id+'.svg');

@@ -225,3 +225,8 @@ footer{flex-wrap:wrap;gap:20px}
 @keyframes snow-fall{from{transform:translate3d(0,-8px,0)}to{transform:translate3d(var(--snow-drift),calc(100vh + 16px),0)}}
 @media(max-width:700px){.snowfall span:nth-child(n+13){display:none}}
 @media(prefers-reduced-motion:reduce){.snowfall{display:none}.snowfall span{animation:none}}
+
+@media(max-width:700px){.founder #portrait{width:min(58vw,230px);margin-inline:auto}.founder{gap:24px}#bio{line-height:1.75}}
+
+/* Keep decorative controls out of the playback area. */
+body:has(dialog[open]) .pointer-halo,body:has(dialog[open]) .touch-halo{display:none!important}dialog .bar{gap:12px;justify-content:space-between}#player{position:relative;isolation:isolate}#player iframe{position:relative;z-index:1}
