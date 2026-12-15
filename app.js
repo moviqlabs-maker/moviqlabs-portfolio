@@ -7,6 +7,7 @@ function openVideo(video) {
   const frame=document.createElement('iframe');
   frame.src='https://drive.google.com/file/d/'+video.id+'/preview';
   frame.title=video.title;
+  frame.loading='eager';
   frame.allow='fullscreen';
   frame.allowFullscreen=true;
   frame.referrerPolicy='strict-origin-when-cross-origin';
