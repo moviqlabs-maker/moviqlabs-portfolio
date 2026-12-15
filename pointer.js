@@ -63,3 +63,18 @@ function releaseTouch(event){
 document.addEventListener('pointerup',releaseTouch,{passive:true});
 document.addEventListener('pointercancel',releaseTouch,{passive:true});
 window.addEventListener('blur',()=>{touchPointer=null;touchHalo.className='touch-halo'});
+
+const snowfall=document.createElement('div');
+snowfall.className='snowfall';
+snowfall.setAttribute('aria-hidden','true');
+for(let i=0;i<24;i++){
+  const flake=document.createElement('span');
+  flake.style.setProperty('--snow-x',(Math.random()*100).toFixed(2)+'vw');
+  flake.style.setProperty('--snow-size',(2+Math.random()*2.5).toFixed(1)+'px');
+  flake.style.setProperty('--snow-duration',(14+Math.random()*12).toFixed(1)+'s');
+  flake.style.setProperty('--snow-delay',(-Math.random()*26).toFixed(1)+'s');
+  flake.style.setProperty('--snow-drift',(-25+Math.random()*50).toFixed(1)+'px');
+  snowfall.append(flake);
+}
+document.body.append(snowfall);
+document.addEventListener('visibilitychange',()=>snowfall.classList.toggle('is-paused',document.hidden));
