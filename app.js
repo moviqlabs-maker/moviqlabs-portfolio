@@ -95,13 +95,20 @@ show('International');
 
 const highlightedGallery = document.querySelector('#highlighted-gallery');
 if (highlightedGallery) {
+  const highlightThumbnails = {
+    "1mOyPUwq2LonDwSuyPXWeTQfs89MyBqNX": "highlight-acer.svg",
+    "1NPHrazpo22Hftg0Yszw2eTB0jOb6-pQj": "highlight-black-friday.svg",
+    "1qoSqG_TzJVMCnVA_8PQOAdYf4FOWKYQd": "highlight-monitors.svg",
+    "17mgKCZF8DCo9hSGfB0EKsXwXG5-eWWpe": "highlight-pc-build.svg",
+    "1J7jnmmOBy38Bdua8o6Xf96ptGYUcA1QL": "highlight-subwoofer.svg"
+  };
   const highlights = videos.filter(video =>
     video.group === 'Local' && video.folder.trim().toLowerCase() === 'pentium city'
-  );
+  ).map(video => ({ ...video, thumbnail: highlightThumbnails[video.id] }));
   highlights.push({
     id: '1kiEGFLwQ4OKq2j6N1wa8D5voZEvrWCkl',
     title: 'Skeleton AI — The Suit',
-    thumbnail: 'https://drive.google.com/thumbnail?id=1kiEGFLwQ4OKq2j6N1wa8D5voZEvrWCkl&sz=w720'
+    thumbnail: 'highlight-skeleton.svg'
   });
   highlightedGallery.append(...highlights.map(videoCard));
 }
