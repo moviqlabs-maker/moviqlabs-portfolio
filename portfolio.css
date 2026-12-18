@@ -238,3 +238,11 @@ body:has(dialog[open]) .pointer-halo,body:has(dialog[open]) .touch-halo{display:
 #highlighted-edits-title{margin:0 0 clamp(24px,4vw,52px);line-height:1.16}
 @media(max-width:700px){.highlight-grid{gap:20px}}
 @media(max-width:539px){.highlight-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Make the main portfolio tabs easier to spot and tap. */
+#work .filters{flex-wrap:wrap;gap:10px}
+#work .filters button{min-height:54px;padding:.65rem 1.35rem;font-size:1.0625rem;justify-content:center}
+@media(max-width:700px){
+  #work .filters{gap:8px}
+  #work .filters button{min-height:50px;padding:.55rem .85rem;font-size:.9375rem}
+}
