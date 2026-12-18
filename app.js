@@ -19,8 +19,17 @@ function videoCard(video, index) {
   card.className = 'card';
   card.innerHTML = '<span class="frame"><img loading="lazy" alt=""></span><strong></strong>';
   const image = card.querySelector('img');
-  image.onerror = () => image.remove();
-  image.src = (video.name==='Sequence 01.mp4' && video.folder==='Libera' ? 'thumbs/libera-collection-branded.svg' : 'thumbs/'+video.id+'.svg');
+  if (video.thumbnail) {
+    image.onerror = () => {
+      const fallback = document.createElement("span");
+      fallback.textContent = "AI animation";
+      fallback.setAttribute("aria-hidden", "true");
+      image.replaceWith(fallback);
+    };
+  } else {
+    image.onerror = () => image.remove();
+  }
+  image.src = video.thumbnail || (video.name==='Sequence 01.mp4' && video.folder==='Libera' ? 'thumbs/libera-collection-branded.svg' : 'thumbs/'+video.id+'.svg');
   card.querySelector('strong').textContent = video.title;
 
   card.onclick = () => openVideo(video);
@@ -83,6 +92,19 @@ const observer = new IntersectionObserver(entries => entries.forEach(entry => {
 }),{threshold:.12});
 document.querySelectorAll('.hero-copy,.section h2,#portrait,.filters,#bio p,#bio dl,.contact .pill,.kicker').forEach(el => observer.observe(el));
 show('International');
+
+const highlightedGallery = document.querySelector('#highlighted-gallery');
+if (highlightedGallery) {
+  const highlights = videos.filter(video =>
+    video.group === 'Local' && video.folder.trim().toLowerCase() === 'pentium city'
+  );
+  highlights.push({
+    id: '1kiEGFLwQ4OKq2j6N1wa8D5voZEvrWCkl',
+    title: 'Skeleton AI — The Suit',
+    thumbnail: 'https://drive.google.com/thumbnail?id=1kiEGFLwQ4OKq2j6N1wa8D5voZEvrWCkl&sz=w720'
+  });
+  highlightedGallery.append(...highlights.map(videoCard));
+}
 
 
 

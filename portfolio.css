@@ -230,3 +230,7 @@ footer{flex-wrap:wrap;gap:20px}
 
 /* Keep decorative controls out of the playback area. */
 body:has(dialog[open]) .pointer-halo,body:has(dialog[open]) .touch-halo{display:none!important}dialog .bar{gap:12px;justify-content:space-between}#player{position:relative;isolation:isolate}#player iframe{position:relative;z-index:1}
+
+.highlight-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:24px}
+.highlight-grid .frame{aspect-ratio:16/9}
+@media(min-width:540px) and (max-width:700px){.highlight-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
