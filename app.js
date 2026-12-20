@@ -95,16 +95,20 @@ show('International');
 
 const highlightedGallery = document.querySelector('#highlighted-gallery');
 if (highlightedGallery) {
+  const featuredIds = [
+    '1629iTb8DHImLVqT_MRzaj4WSp1H3AkWg',
+    '1mOyPUwq2LonDwSuyPXWeTQfs89MyBqNX',
+    '17mgKCZF8DCo9hSGfB0EKsXwXG5-eWWpe'
+  ];
   const highlightThumbnails = {
-    "1mOyPUwq2LonDwSuyPXWeTQfs89MyBqNX": "highlight-acer.svg",
-    "1NPHrazpo22Hftg0Yszw2eTB0jOb6-pQj": "highlight-black-friday.svg",
-    "1qoSqG_TzJVMCnVA_8PQOAdYf4FOWKYQd": "highlight-monitors.svg",
-    "17mgKCZF8DCo9hSGfB0EKsXwXG5-eWWpe": "highlight-pc-build.svg",
-    "1J7jnmmOBy38Bdua8o6Xf96ptGYUcA1QL": "highlight-subwoofer.svg"
+    '1629iTb8DHImLVqT_MRzaj4WSp1H3AkWg': 'highlight-printers.svg',
+    '1mOyPUwq2LonDwSuyPXWeTQfs89MyBqNX': 'highlight-acer.svg',
+    '17mgKCZF8DCo9hSGfB0EKsXwXG5-eWWpe': 'highlight-pc-build.svg'
   };
-  const highlights = videos.filter(video =>
-    video.group === 'Local' && video.folder.trim().toLowerCase() === 'pentium city'
-  ).map(video => ({ ...video, thumbnail: highlightThumbnails[video.id] }));
+  const highlights = featuredIds.map(id => ({
+    ...videos.find(video => video.id === id),
+    thumbnail: highlightThumbnails[id]
+  }));
   highlights.push({
     id: '1kiEGFLwQ4OKq2j6N1wa8D5voZEvrWCkl',
     title: 'Skeleton AI — The Suit',

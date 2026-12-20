@@ -242,5 +242,13 @@ const videos = [
     "group": "Local",
     "folder": "Pentium city",
     "title": "Pentium City — Subwoofer Spotlight"
+  },
+  {
+    "name": "Pentium city printers-.mp4",
+    "id": "1629iTb8DHImLVqT_MRzaj4WSp1H3AkWg",
+    "group": "Local",
+    "folder": "Pentium city",
+    "title": "Pentium City — Printers",
+    "thumbnail": "highlight-printers.svg"
   }
 ];
