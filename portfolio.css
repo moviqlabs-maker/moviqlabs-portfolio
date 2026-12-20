@@ -218,13 +218,7 @@ footer{flex-wrap:wrap;gap:20px}
 
 #player iframe{display:block;width:100%;height:min(68dvh,560px);border:0;background:#100918}@media(max-width:700px){#player iframe{height:68dvh}}
 
-/* Seasonal snowfall */
-.snowfall{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
-.snowfall span{position:absolute;left:var(--snow-x);top:-8px;width:var(--snow-size);height:var(--snow-size);border-radius:50%;background:#f4e8ff;opacity:.55;animation:snow-fall var(--snow-duration) var(--snow-delay) linear infinite}
-.snowfall.is-paused span{animation-play-state:paused}
-@keyframes snow-fall{from{transform:translate3d(0,-8px,0)}to{transform:translate3d(var(--snow-drift),calc(100vh + 16px),0)}}
-@media(max-width:700px){.snowfall span:nth-child(n+13){display:none}}
-@media(prefers-reduced-motion:reduce){.snowfall{display:none}.snowfall span{animation:none}}
+
 
 @media(max-width:700px){.founder #portrait{width:min(58vw,230px);margin-inline:auto}.founder{gap:24px}#bio{line-height:1.75}}
 
@@ -246,3 +240,28 @@ body:has(dialog[open]) .pointer-halo,body:has(dialog[open]) .touch-halo{display:
   #work .filters{gap:8px}
   #work .filters button{min-height:50px;padding:.55rem .85rem;font-size:.9375rem}
 }
+
+/* Winter lights, logo hats and drifting crystals. */
+header{position:relative}
+.winter-lights{position:absolute;left:0;right:0;bottom:-12px;height:17px;display:flex;justify-content:space-around;pointer-events:none;border-top:2px solid #765e88;z-index:2}
+.winter-lights i{position:relative;width:7px;height:11px;border-radius:35% 35% 50% 50%;background:#d6abff;color:#d6abff;box-shadow:0 2px 9px currentColor;animation:winter-twinkle 3.8s var(--bulb-delay) ease-in-out infinite}
+.winter-lights i:nth-child(3n){background:#f6e8ff;color:#f6e8ff}
+.winter-lights i:nth-child(3n+2){background:#a19cff;color:#a19cff}
+.winter-lights i::before{content:'';position:absolute;top:-4px;left:2px;width:3px;height:4px;background:#765e88}
+.normal-brand{position:relative}
+.winter-hat{position:absolute;width:38px;height:26px;left:-6px;top:-11px;transform:rotate(-19deg);pointer-events:none;z-index:3}
+.winter-hat::before{content:'';position:absolute;inset:0 3px 5px 3px;background:linear-gradient(120deg,#c72f65,#8d204e);clip-path:polygon(3% 100%,28% 20%,68% 0,100% 39%,72% 34%,68% 100%)}
+.winter-hat::after{content:'';position:absolute;bottom:0;left:0;width:29px;height:8px;border-radius:50%;background:#fff7ff;box-shadow:25px -14px 0 -1px #fff7ff}
+.logo-aura .winter-hat{width:55px;height:38px;left:-3px;top:-15px}
+.logo-aura .winter-hat::after{width:43px;height:11px;box-shadow:36px -21px 0 -1px #fff7ff}
+#highlighted-gallery .frame::after{content:'';position:absolute;inset:0 0 auto;height:7px;background:radial-gradient(ellipse at 10% 0,#fff8ff 0 60%,transparent 63%) 0 0/50px 9px repeat-x;opacity:.9;pointer-events:none}
+.winter-flurries{position:fixed;inset:0;overflow:hidden;z-index:3;pointer-events:none}
+.winter-flurries span{position:absolute;top:-24px;left:var(--winter-left);width:var(--winter-size);height:var(--winter-size);color:#e8dcff;opacity:.6;animation:winter-drift var(--winter-time) var(--winter-delay) linear infinite}
+.winter-crystal{font-size:var(--winter-size);line-height:1;text-shadow:0 0 5px #b7a6eb}
+.winter-dot{border-radius:50%;background:#f2eaff;box-shadow:0 0 3px #f2eaff88}
+@keyframes winter-drift{to{transform:translate3d(var(--winter-drift),calc(100dvh + 50px),0) rotate(100deg)}}
+@keyframes winter-twinkle{0%,100%{opacity:.95}50%{opacity:.45;box-shadow:0 1px 3px currentColor}}
+.winter-paused .winter-flurries span,.winter-paused .winter-lights i{animation-play-state:paused}
+body:has(dialog[open]) .winter-flurries{visibility:hidden}
+@media(max-width:700px){.winter-flurries span:nth-child(n+15),.winter-lights i:nth-child(n+15){display:none}.winter-hat{left:-3px;top:-8px;width:31px;height:23px}.winter-lights i{width:6px;height:9px}}
+@media(prefers-reduced-motion:reduce){.winter-flurries{display:none}.winter-lights i{animation:none}}

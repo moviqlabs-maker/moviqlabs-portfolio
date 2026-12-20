@@ -64,17 +64,41 @@ document.addEventListener('pointerup',releaseTouch,{passive:true});
 document.addEventListener('pointercancel',releaseTouch,{passive:true});
 window.addEventListener('blur',()=>{touchPointer=null;touchHalo.className='touch-halo'});
 
-const snowfall=document.createElement('div');
-snowfall.className='snowfall';
-snowfall.setAttribute('aria-hidden','true');
-for(let i=0;i<24;i++){
-  const flake=document.createElement('span');
-  flake.style.setProperty('--snow-x',(Math.random()*100).toFixed(2)+'vw');
-  flake.style.setProperty('--snow-size',(2+Math.random()*2.5).toFixed(1)+'px');
-  flake.style.setProperty('--snow-duration',(14+Math.random()*12).toFixed(1)+'s');
-  flake.style.setProperty('--snow-delay',(-Math.random()*26).toFixed(1)+'s');
-  flake.style.setProperty('--snow-drift',(-25+Math.random()*50).toFixed(1)+'px');
-  snowfall.append(flake);
+
+// Seasonal decorations share the page's motion preferences.
+const winterLayer = document.createElement('div');
+winterLayer.className = 'winter-flurries';
+winterLayer.setAttribute('aria-hidden', 'true');
+for (let index = 0; index < 28; index++) {
+  const flake = document.createElement('span');
+  flake.className = index % 4 === 0 ? 'winter-crystal' : 'winter-dot';
+  flake.textContent = index % 4 === 0 ? '❄' : '';
+  flake.style.setProperty('--winter-left', Math.random() * 100 + 'vw');
+  flake.style.setProperty('--winter-size', (index % 4 === 0 ? 12 + Math.random() * 7 : 3 + Math.random() * 3) + 'px');
+  flake.style.setProperty('--winter-time', 16 + Math.random() * 18 + 's');
+  flake.style.setProperty('--winter-delay', -Math.random() * 34 + 's');
+  flake.style.setProperty('--winter-drift', -35 + Math.random() * 70 + 'px');
+  winterLayer.append(flake);
 }
-document.body.append(snowfall);
-document.addEventListener('visibilitychange',()=>snowfall.classList.toggle('is-paused',document.hidden));
+document.body.append(winterLayer);
+const holidayHeader = document.querySelector('header');
+if (holidayHeader) {
+  const lights = document.createElement('div');
+  lights.className = 'winter-lights';
+  lights.setAttribute('aria-hidden', 'true');
+  for (let index = 0; index < 24; index++) {
+    const bulb = document.createElement('i');
+    bulb.style.setProperty('--bulb-delay', -(index % 5) + 's');
+    lights.append(bulb);
+  }
+  holidayHeader.append(lights);
+}
+for (const logo of document.querySelectorAll('header .normal-brand, .logo-aura')) {
+  const hat = document.createElement('span');
+  hat.className = 'winter-hat';
+  hat.setAttribute('aria-hidden', 'true');
+  logo.append(hat);
+}
+document.addEventListener('visibilitychange', () => {
+  document.documentElement.classList.toggle('winter-paused', document.hidden);
+});
