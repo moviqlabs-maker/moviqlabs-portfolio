@@ -240,3 +240,11 @@ body:has(dialog[open]) .pointer-halo,body:has(dialog[open]) .touch-halo{display:
   #work .filters{gap:8px}
   #work .filters button{min-height:50px;padding:.55rem .85rem;font-size:.9375rem}
 }
+
+/* Direct contact actions in the header. */
+header:has(.header-contacts){flex-wrap:wrap;gap:16px 24px}
+.header-contacts{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.header-contact{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 14px;border:1px solid #a978cc;border-radius:12px;background:#452256;color:#f5eaff;font-size:.875rem;font-weight:600;transition:background .2s,box-shadow .2s,transform .2s}
+.header-contact svg{width:18px;height:18px;flex:none}
+.header-contact:is(:hover,:focus-visible){background:#663581;box-shadow:0 0 16px #b971ee55;transform:translateY(-1px)}
+@media(max-width:700px){header .header-contacts{flex-basis:100%;justify-content:center;gap:8px}.header-contact{font-size:.8125rem;padding:8px 12px}}
