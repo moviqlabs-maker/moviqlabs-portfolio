@@ -248,3 +248,54 @@ header:has(.header-contacts){flex-wrap:wrap;gap:16px 24px}
 .header-contact svg{width:18px;height:18px;flex:none}
 .header-contact:is(:hover,:focus-visible){background:#663581;box-shadow:0 0 16px #b971ee55;transform:translateY(-1px)}
 @media(max-width:700px){header .header-contacts{flex-basis:100%;justify-content:center;gap:8px}.header-contact{font-size:.8125rem;padding:8px 12px}}
+
+/* Distinguish the portfolio sections from their filters. */
+#work .filters {
+  margin-bottom: 14px;
+}
+#work .filters button {
+  min-height: 54px;
+  padding: .65rem clamp(.75rem, 2.4vw, 1.5rem);
+  border: 1px solid #a272bd;
+  border-radius: 12px;
+  background: #452559;
+  color: #fff3ff;
+  font-weight: 700;
+}
+#work .filters button[aria-pressed="true"] {
+  background: linear-gradient(135deg, #e7c6ff, #c992f4);
+  color: #271136;
+  border-color: #efdbff;
+  box-shadow: 0 3px 14px #a656e043;
+}
+#work #categories:not([hidden]) {
+  display: flex;
+  gap: 7px;
+  margin: 0 0 28px;
+  padding: 10px 12px;
+  border-block: 1px solid #754e885c;
+  background: #1c102b55;
+}
+#work #categories button {
+  min-height: 44px;
+  padding: .35rem .8rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #e1c7ee;
+  font-size: .8125rem;
+  font-weight: 500;
+  text-align: left;
+}
+#work #categories button:is(:hover, :focus-visible) {
+  background: #4c2a5d;
+}
+#work #categories button[aria-pressed="true"] {
+  color: #fff2ff;
+  border-color: #b880d6;
+  background: #57346a;
+}
+@media (max-width: 700px) {
+  #work .filters button { min-height: 50px; }
+  #work #categories:not([hidden]) { padding: 8px; gap: 3px; }
+}
