@@ -250,5 +250,13 @@ const videos = [
     "folder": "Pentium city",
     "title": "Pentium City — Printers",
     "thumbnail": "highlight-printers.svg"
+  },
+  {
+    "name": "Pentium city storages.mp4",
+    "id": "1dVB_kxw4B_ocWBzg9P5cnfNLU_DJ7MVa",
+    "group": "Local",
+    "folder": "Pentium city",
+    "title": "Pentium City — Storage Solutions",
+    "thumbnail": "highlight-storage.svg"
   }
 ];

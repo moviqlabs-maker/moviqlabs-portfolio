@@ -97,12 +97,12 @@ const highlightedGallery = document.querySelector('#highlighted-gallery');
 if (highlightedGallery) {
   const featuredIds = [
     '1629iTb8DHImLVqT_MRzaj4WSp1H3AkWg',
-    '1mOyPUwq2LonDwSuyPXWeTQfs89MyBqNX',
+    '1dVB_kxw4B_ocWBzg9P5cnfNLU_DJ7MVa',
     '17mgKCZF8DCo9hSGfB0EKsXwXG5-eWWpe'
   ];
   const highlightThumbnails = {
     '1629iTb8DHImLVqT_MRzaj4WSp1H3AkWg': 'highlight-printers.svg',
-    '1mOyPUwq2LonDwSuyPXWeTQfs89MyBqNX': 'highlight-acer.svg',
+    '1dVB_kxw4B_ocWBzg9P5cnfNLU_DJ7MVa': 'highlight-storage.svg',
     '17mgKCZF8DCo9hSGfB0EKsXwXG5-eWWpe': 'highlight-pc-build.svg'
   };
   const highlights = featuredIds.map(id => ({
