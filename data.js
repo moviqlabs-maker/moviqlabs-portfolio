@@ -258,5 +258,13 @@ const videos = [
     "folder": "Pentium city",
     "title": "Pentium City — Storage Solutions",
     "thumbnail": "highlight-storage.svg"
+  },
+  {
+    "name": "Keyboards new.mp4",
+    "id": "11ThmOQq2BF9G9NHZydTRGlgurRdwMkbO",
+    "group": "Local",
+    "folder": "Pentium city",
+    "title": "Pentium City — Gaming Keyboards",
+    "thumbnail": "pentium-keyboards.svg"
   }
 ];
